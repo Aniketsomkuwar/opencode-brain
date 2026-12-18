@@ -24,7 +24,7 @@ The file is deliberately short. It defines the rules and the read order, then po
 ## Quick start
 
 ```bash
-git clone https://github.com/Aniketsomkuwar/opencode-brain ~/opencode-brain
+git clone https://github.com/Remostarts/opencode-brain ~/opencode-brain
 cd ~/opencode-brain
 node tools/init.mjs
 ```
@@ -73,7 +73,7 @@ node tools/remember.mjs "User prefers pnpm over npm" --tag preference
 
 That appends one dated line to the current month's journal and refreshes `index.json`. Anything that will still matter in 30 days should be promoted into `PROJECTS.md`, `DECISIONS.md` or `PROFILE.md`. History is never deleted.
 
-If you use the [OpenCode Telegram gateway](https://github.com/Aniketsomkuwar/opencode-telegram-gateway), point `rememberScript` at `tools/remember.mjs` and the same action becomes `/remember <text>` from Telegram. The gateway also prefixes Telegram prompts with `[surface: telegram]` by default, which is what `CHANNELS.md` keys on, so the agent knows to answer in chat style instead of terminal style. Set `surfaceHint: false` in the gateway config to turn the marker off.
+If you use the [OpenCode Telegram gateway](https://github.com/Remostarts/opencode-telegram-gateway), point `rememberScript` at `tools/remember.mjs` and the same action becomes `/remember <text>` from Telegram. The gateway also prefixes Telegram prompts with `[surface: telegram]` by default, which is what `CHANNELS.md` keys on, so the agent knows to answer in chat style instead of terminal style. Set `surfaceHint: false` in the gateway config to turn the marker off.
 
 ## Memory that grows
 
@@ -123,3 +123,11 @@ Correct it by appending a superseding entry. Never silently rewrite history, or 
 ## License
 
 MIT. See [`LICENSE`](LICENSE).
+
+
+## Support & Contributing
+
+Maintained by **Remostarts** under the [MIT License](LICENSE).
+
+- **Issues & Feature Requests:** Open an issue in the [Remostarts/opencode-brain](https://github.com/Remostarts/opencode-brain/issues) repository.
+- **Contributions:** Pull requests are welcome. Keep `AGENTS.md` concise and avoid committing personal memory files.

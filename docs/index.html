@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenCode Brain — Persistent memory for your AI coding agent | Remostarts</title>
+  <meta name="description" content="OpenCode Brain keeps your agent's memory outside your projects: plain Markdown files loaded into every session. No database, no daemon, no dependencies." />
+  <meta name="theme-color" content="#030a14" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="OpenCode Brain home">
+          <img src="logo-white.svg" alt="Remostarts" />
+          <span class="brand-sep" aria-hidden="true"></span>
+          <span class="brand-name">OpenCode Brain</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#vault">The vault</a>
+          <a href="#layers">Layers</a>
+          <a href="#how">How it loads</a>
+          <a href="#quickstart">Quick start</a>
+        </nav>
+        <a class="nav-github" href="https://github.com/Remostarts/opencode-brain" target="_blank" rel="noopener" aria-label="View OpenCode Brain on GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <div class="badge"><span class="badge-dot" aria-hidden="true"></span> Persistent agent memory</div>
+            <h1>Your agent forgets.<br /><span class="text-brand">Brain remembers.</span></h1>
+            <p class="hero-sub">
+              One small directory of plain Markdown, loaded into every OpenCode session. It tells the agent
+              who you are, what you are working on, what you already decided — and what it must never do.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#vault">
+                Open the vault
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="btn" href="#quickstart">Quick start</a>
+            </div>
+          </div>
+
+          <div class="hero-panel" aria-label="Example session memory loading">
+            <div class="panel-bar">
+              <span class="dot d1" aria-hidden="true"></span>
+              <span class="dot d2" aria-hidden="true"></span>
+              <span class="dot d3" aria-hidden="true"></span>
+              <span class="panel-title">~/opencode-brain</span>
+            </div>
+            <pre class="panel-code"><span class="c"># every new session</span>
+<span class="g">AGENTS.md</span>        <span class="c">loaded automatically</span>
+PROFILE.md       <span class="c">read on demand</span>
+CHANNELS.md      <span class="c">read on demand</span>
+PROJECTS.md      <span class="c">read selectively</span>
+DECISIONS.md     <span class="c">append-only history</span>
+SKILLS.md        <span class="c">index of procedures</span>
+journal/2026-12  <span class="c">what happened, by date</span>
+
+<span class="g">$</span> node tools/remember.mjs "prefers pnpm" --tag preference
+<span class="c">✓ appended to journal/2026-12.md</span>
+<span class="c">✓ index.json refreshed</span></pre>
+          </div>
+        </div>
+
+        <div class="wrap">
+          <div class="stat-strip reveal">
+            <div class="stat"><span class="stat-n">8</span><span class="stat-l">memory files</span></div>
+            <div class="stat"><span class="stat-n">3</span><span class="stat-l">helper scripts</span></div>
+            <div class="stat"><span class="stat-n">0</span><span class="stat-l">dependencies</span></div>
+            <div class="stat"><span class="stat-n">1</span><span class="stat-l">line of config</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vault -->
+      <section class="section" id="vault">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="badge">The vault</div>
+            <h2>Plain Markdown, <span class="text-brand">nothing hidden</span></h2>
+            <p>Every file in the brain is a text file you can open, read and edit. These are the shipped example templates — click through them.</p>
+          </div>
+
+          <div class="vault reveal">
+            <div class="vault-tabs" role="tablist" aria-label="Memory files" id="vaultTabs"></div>
+            <div class="vault-pane">
+              <div class="vault-head">
+                <div>
+                  <span class="vault-file mono" id="vaultFile">AGENTS.md</span>
+                  <span class="vault-tag" id="vaultTag">tracked · always loaded</span>
+                </div>
+                <button class="copy-btn" id="vaultCopy" type="button">Copy file</button>
+              </div>
+              <pre class="vault-content" id="vaultContent" tabindex="0"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Layers -->
+      <section class="section" id="layers">
+        <div class="wrap">
+          <div class="section-head center reveal">
+            <div class="badge">Memory that grows</div>
+            <h2>Three layers, <span class="text-brand">three costs</span></h2>
+            <p>Each layer loads at a different price in tokens. Keep the top layer short and let the detail wait until the task needs it.</p>
+          </div>
+
+          <div class="layer-grid">
+            <article class="card layer-card reveal">
+              <span class="layer-num mono">Layer 01</span>
+              <div class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
+              <h3>Always loaded</h3>
+              <p><code>AGENTS.md</code> is injected into every session. It defines the rules and the read order, then points at everything else.</p>
+              <span class="layer-cost">A few hundred tokens</span>
+            </article>
+
+            <article class="card layer-card reveal">
+              <span class="layer-num mono">Layer 02</span>
+              <div class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h13"/></svg></div>
+              <h3>Loaded on demand</h3>
+              <p><code>PROFILE.md</code>, <code>CHANNELS.md</code> and <code>SKILLS.md</code> load when the task needs identity, surface rules or a procedure.</p>
+              <span class="layer-cost">Only when relevant</span>
+            </article>
+
+            <article class="card layer-card reveal">
+              <span class="layer-num mono">Layer 03</span>
+              <div class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4Z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg></div>
+              <h3>Deep routines</h3>
+              <p><code>skills/&lt;class&gt;/SKILL.md</code> plus its <code>references/</code> load only when a row matches — one skill per family of work.</p>
+              <span class="layer-cost">Read only on match</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it loads -->
+      <section class="section" id="how">
+        <div class="wrap how-grid">
+          <div class="reveal">
+            <div class="badge">How it loads</div>
+            <h2 class="how-title">One line of config.<br /><span class="text-brand">Every session.</span></h2>
+            <ol class="steps">
+              <li>
+                <span class="step-idx mono">01</span>
+                <div>
+                  <h3>Register <code>AGENTS.md</code></h3>
+                  <p>Add it to your OpenCode config under <code>instructions</code>. It is injected into every session automatically.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-idx mono">02</span>
+                <div>
+                  <h3>The agent follows the read order</h3>
+                  <p>The file is deliberately short. It defines the rules, then tells the agent to read only what the task needs.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-idx mono">03</span>
+                <div>
+                  <h3>Capture with <code>remember.mjs</code></h3>
+                  <p>Appends one dated line to the current month's journal and refreshes <code>index.json</code>. History is never deleted.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-idx mono">04</span>
+                <div>
+                  <h3>Distill with <code>learn.mjs</code></h3>
+                  <p>A procedure repeated three times becomes a class-level skill. Review what is tagged for promotion.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="how-code reveal">
+            <div class="code">
+              <div class="code-head">
+                <span>opencode.json</span>
+                <button class="copy-btn" type="button" data-copy="config">Copy</button>
+              </div>
+              <pre id="code-config">{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["/absolute/path/to/opencode-brain/AGENTS.md"]
+}</pre>
+            </div>
+
+            <div class="code">
+              <div class="code-head">
+                <span>write memory from Telegram</span>
+                <button class="copy-btn" type="button" data-copy="remember">Copy</button>
+              </div>
+              <pre id="code-remember">node tools/remember.mjs "User prefers pnpm over npm" --tag preference
+
+# with the Telegram gateway connected:
+/remember User prefers pnpm over npm</pre>
+            </div>
+
+            <p class="how-note">
+              Using the <a href="https://github.com/Remostarts/opencode-telegram-gateway" target="_blank" rel="noopener">OpenCode Telegram gateway</a>?
+              Point <code>rememberScript</code> at <code>tools/remember.mjs</code> and the same action becomes <code>/remember &lt;text&gt;</code> from chat.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick start -->
+      <section class="section" id="quickstart">
+        <div class="wrap quick-grid">
+          <div class="reveal">
+            <div class="badge">Quick start</div>
+            <h2 class="how-title">Set up in <span class="text-brand">four steps</span></h2>
+            <ol class="check-list">
+              <li>Run the three commands — <code>init.mjs</code> creates your personal files from the examples.</li>
+              <li>Edit <code>PROFILE.md</code>, <code>CHANNELS.md</code>, <code>SYSTEM.md</code> and <code>PROJECTS.md</code>. Delete what does not apply.</li>
+              <li>Seed <code>SKILLS.md</code> with workflows you repeat, or leave it and add them later.</li>
+              <li>Add <code>AGENTS.md</code> to your <code>opencode.json</code>, start a new session and ask the agent to read your name and rules back.</li>
+            </ol>
+            <p class="fine-print">
+              Personal files are gitignored on purpose — your memory stays on your machine.
+              <code>init.mjs</code> never overwrites an existing file, so it is safe to run twice.
+            </p>
+          </div>
+
+          <div class="reveal">
+            <div class="code">
+              <div class="code-head">
+                <span>bash · terminal</span>
+                <button class="copy-btn" type="button" data-copy="install">Copy</button>
+              </div>
+              <pre id="code-install">git clone https://github.com/Remostarts/opencode-brain ~/opencode-brain
+cd ~/opencode-brain
+node tools/init.mjs</pre>
+            </div>
+
+            <div class="tools-grid">
+              <article class="card tool-card">
+                <span class="mono tool-name">tools/init.mjs</span>
+                <p>Creates your personal files from the <code>*.example.md</code> templates. Safe to run twice.</p>
+              </article>
+              <article class="card tool-card">
+                <span class="mono tool-name">tools/remember.mjs</span>
+                <p>Appends one dated line to the monthly journal and refreshes the manifest.</p>
+              </article>
+              <article class="card tool-card">
+                <span class="mono tool-name">tools/learn.mjs</span>
+                <p>Lists skills, scaffolds a class, and reviews the journal for promotion.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img src="logo-white.svg" alt="Remostarts" />
+            <p>Remostart · Software · AI · Talent · Growth</p>
+          </div>
+          <div class="footer-links">
+            <a href="https://github.com/Remostarts/opencode-brain" target="_blank" rel="noopener">GitHub repository</a>
+            <a href="https://github.com/Remostarts/opencode-telegram-gateway" target="_blank" rel="noopener">Telegram gateway</a>
+            <a href="https://www.remostart.app" target="_blank" rel="noopener">remostart.app</a>
+            <a href="#top">Back to top</a>
+          </div>
+        </div>
+        <div class="footer-base">
+          <span>© <span id="year"></span> Remostarts. MIT License.</span>
+          <span>OpenCode Brain — persistent memory for AI coding agents.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="vault.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

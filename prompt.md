@@ -25,7 +25,7 @@ Use an absolute path with no spaces. Confirm the directory does not already cont
 ## Step 2 - Clone the template
 
 ```bash
-git clone https://github.com/Aniketsomkuwar/opencode-brain <install-dir>
+git clone https://github.com/Remostarts/opencode-brain <install-dir>
 ```
 
 If git is unavailable, download the repository zip and extract it to `<install-dir>`.

@@ -7,7 +7,7 @@ This directory is persistent memory. It is loaded into every session automatical
 1. `PROFILE.md` - identity, communication rules, constraints. Always applies.
 2. `CHANNELS.md` - how the user writes and how to reply on Telegram versus CLI/TUI.
 3. `SYSTEM.md` - machine, paths, tooling, running services.
-4. `VAULT.md` - optional map of a separate personal data vault.
+4. `VAULT.md` - optional map of a separate Obsidian vault. If present, follow its startup map before writing notes there.
 5. `PROJECTS.md` - project registry. Read only the rows you need.
 6. `DECISIONS.md` - durable technical and product decisions. Skim recent entries.
 7. `SKILLS.md` - index of procedures. Read before improvising a multi-step task.
@@ -62,9 +62,11 @@ Bounded always-on memory: keep `AGENTS.md` short. Everything else is on demand.
 - Reference credential paths only, never their contents.
 - This brain holds one person's memory. Do not commit the filled-in files to a project repository.
 - Append, never rewrite.
+- To add a vault folder, use `node tools/vault.mjs add <vault-dir> <folder> --description "..."`; it updates `vault-index.md` and `VAULT.md`. Never create the folder without updating both maps.
 - Keep this file short. Every line is a token cost in every session.
 
 ## Related tools
 
 - `tools/remember.mjs` - append a dated journal entry.
 - `tools/init.mjs` - create the personal files from the examples.
+- `tools/vault.mjs` - create an Obsidian vault from the starter template; `add` extends a vault and updates both `vault-index.md` and `VAULT.md`.

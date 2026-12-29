@@ -66,4 +66,5 @@ console.log(`Done. ${created} file(s) created in ${root}.`);
 console.log('Next:');
 console.log('  1. Edit PROFILE.md, CHANNELS.md, SYSTEM.md and PROJECTS.md.');
 console.log('  2. Add AGENTS.md to the instructions array in your opencode.json.');
-console.log('  3. Start a new session and confirm the brain loaded.');
+console.log('  3. Optional: create an Obsidian vault with node tools/vault.mjs <path>.');
+console.log('  4. Start a new session and confirm the brain loaded.');

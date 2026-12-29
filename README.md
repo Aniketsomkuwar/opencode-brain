@@ -4,7 +4,7 @@ Persistent memory for your AI coding agent, stored outside your projects so it s
 
 Your agent forgets everything between sessions. `AGENTS.md` fixes that for one repo. This fixes it for everything: one small directory of plain Markdown, loaded into every session, that tells the agent who you are, what you are working on, what you have already decided, and what it must never do.
 
-No database, no daemon, no dependencies. Node 18+ for the two helper scripts.
+No database, no daemon, no dependencies. Node 18+ for the helper scripts.
 
 ![OpenCode Brain](assets/hero.png)
 
@@ -33,14 +33,60 @@ Then:
 
 1. Edit `PROFILE.md`, `CHANNELS.md`, `SYSTEM.md` and `PROJECTS.md`. Delete anything that does not apply.
 2. Seed `SKILLS.md` with the workflows you repeat, or leave the example and add them later.
-2. Add `AGENTS.md` to your `opencode.json` under `instructions`, as shown above.
-3. Start a new OpenCode session and ask it to read your name and communication rules back to you.
+3. Add `AGENTS.md` to your `opencode.json` under `instructions`, as shown above.
+4. Start a new OpenCode session and ask it to read your name and communication rules back to you.
 
 The personal files are gitignored on purpose. Your memory stays on your machine.
+
+## Add an Obsidian vault
+
+The brain is the agent's memory. The Obsidian vault is where the actual work lives: client notes, research, meeting notes, project documents and the cross-project todo list.
+
+Create the vault once with only the folders you want, or skip folders and add them later. Starter folders: `inbox`, `tasks`, `projects`, `clients`, `research`, `docs/meetings`, `templates`, `archive`.
+
+**Windows (PowerShell):**
+
+```powershell
+node tools/vault.mjs "$env:USERPROFILE\Documents\opencode-vault" --name "My Vault" --folders "inbox,tasks,projects,templates"
+```
+
+**macOS / Linux:**
+
+```bash
+node tools/vault.mjs ~/Documents/opencode-vault --name "My Vault" --folders "inbox,tasks,projects,templates"
+```
+
+To start with no folders and add them later:
+
+```bash
+node tools/vault.mjs ~/Documents/opencode-vault --name "My Vault" --skip-folders
+```
+
+The starter notes come from [`vault-template/`](vault-template/). The script creates the root notes, only the chosen folders, and updates `VAULT.md` when it is missing or still a template. It is safe to run twice and never overwrites existing notes.
+
+Then open Obsidian and choose **Open folder as vault**, selecting the folder created above. Restart OpenCode and ask it to read `VAULT.md`.
+
+### Add a folder later
+
+Ask your agent in any session:
+
+> Create a folder called `ideas` in my vault for product ideas and update my vault map.
+
+The agent runs:
+
+```bash
+node tools/vault.mjs add <vault-dir> ideas --description "Product ideas"
+```
+
+That creates the folder, copies any matching starter notes, and updates both `vault-index.md` in the vault and `VAULT.md` in the brain. It never overwrites existing notes.
+
+Full setup, folder rules and backup guidance: [`VAULT-SETUP.md`](VAULT-SETUP.md).
 
 ## Install with an AI agent
 
 Do not want to fill the templates by hand? Paste [`prompt.md`](prompt.md) into Claude Code, Codex, Cursor, Gemini CLI, Aider or any agent that can run shell commands. It detects the OS, asks you a short set of questions, fills the files, wires `opencode.json` and verifies that a new session actually loaded the brain.
+
+For the vault, it asks whether you already have an Obsidian vault or want a new one, asks for the vault location, then asks which folders you want or whether to skip folders for now. It handles the rest end to end: installs Obsidian if needed, runs `tools/vault.mjs` with your folder list, opens the vault in Obsidian, fills in `VAULT.md` and verifies the connection.
 
 **macOS and Linux: install with this prompt.** It detects the OS first, so the paths, config file and shell commands match the machine.
 
@@ -53,6 +99,8 @@ Do not want to fill the templates by hand? Paste [`prompt.md`](prompt.md) into C
 | `CHANNELS.md` | no | Per-surface communication rules: Telegram, CLI, voice |
 | `SYSTEM.md` | no | Machine, paths, toolchain, services |
 | `VAULT.md` | no | Optional map of a separate personal data vault |
+| `VAULT-SETUP.md` | yes | Step-by-step Obsidian vault creation and connection guide |
+| `vault-template/` | yes | Basic Obsidian vault template: root notes and optional starter folders |
 | `PROJECTS.md` | no | Project registry, read selectively |
 | `DECISIONS.md` | no | Durable decisions, append-only |
 | `SKILLS.md` | no | Index of class-level skills, one line per class |
@@ -60,6 +108,7 @@ Do not want to fill the templates by hand? Paste [`prompt.md`](prompt.md) into C
 | `journal/YYYY-MM.md` | no | Dated history, one line per entry |
 | `index.json` | no | Machine-readable manifest |
 | `tools/init.mjs` | yes | Creates your personal files from the examples |
+| `tools/vault.mjs` | yes | Creates an Obsidian vault from the template, or adds a folder and updates both vault and brain maps |
 | `tools/remember.mjs` | yes | Appends one dated line and refreshes `index.json` |
 | `tools/learn.mjs` | yes | Lists skills, scaffolds a class, reviews the journal |
 
